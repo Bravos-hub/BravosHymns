@@ -1,50 +1,113 @@
-# Welcome to your Expo app 👋
+# Bravos Hymns
+Bravos Hymns is an offline-first mobile hymnbook app built with Expo and React Native, designed for reliable use in low-connectivity environments.
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+## Product Goal
+- Provide hymn access without requiring internet after install.
+- Support multiple local languages with language-specific hymn catalogs.
+- Keep English as a reference language for cross-language alignment.
 
-## Get started
+## Current Features
+- First-launch onboarding to choose a default language:
+  - Runyankore
+  - Rutoro
+  - Luganda
+- Persistent language preference (stored locally with AsyncStorage).
+- Drawer-based navigation (sidebar architecture).
+- Home catalog screen with:
+  - search input (title and hymn number)
+  - scrollable hymn title list (`FlatList`)
+- Separate language catalogs for:
+  - English (reference)
+  - Luganda
+  - Runyankore
+  - Rutoro
+- Brand-based theming (light and dark), including distinct app bar and body surfaces.
 
-1. Install dependencies
+## Tech Stack
+- Expo SDK 54
+- React Native 0.81
+- TypeScript
+- Expo Router (file-based routing)
+- React Navigation Drawer
+- AsyncStorage (`@react-native-async-storage/async-storage`)
 
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+## Project Structure
+```text
+app/
+  _layout.tsx
+  index.tsx
+  my-favourites.tsx
+  about-us.tsx
+  privacy.tsx
+  faqs.tsx
+  share-app.tsx
+  contact-support.tsx
+  settings.tsx
+components/
+  app-drawer-content.tsx
+  language-onboarding-screen.tsx
+constants/
+  languages.ts
+  hymn-catalog.ts
+  theme.ts
+lib/
+  language-preference.ts
+docs/
+  offline-hymn-architecture.md
+  sql/001_init.sql
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Getting Started
+### 1. Install dependencies
+```bash
+npm install
+```
 
-## Learn more
+### 2. Start development server
+```bash
+npx expo start
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+### 3. Run on platform
+```bash
+npm run android
+npm run ios
+npm run web
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Available Scripts
+- `npm run start` -> starts Expo
+- `npm run android` -> opens Android target
+- `npm run ios` -> opens iOS target
+- `npm run web` -> runs web target
+- `npm run lint` -> runs Expo/ESLint checks
+- `npm run reset-project` -> resets starter scaffolding script
 
-## Join the community
+## Language and Catalog Model
+- User default language options are defined in `constants/languages.ts` as:
+  - `Runyankore`, `Rutoro`, `Luganda`
+- `English` is retained as `REFERENCE_LANGUAGE` for catalog alignment and future mapping workflows.
+- Catalog seed data is currently maintained in `constants/hymn-catalog.ts`.
 
-Join our community of developers creating universal apps.
+## Offline Architecture Notes
+Architecture and data design references:
+- `docs/offline-hymn-architecture.md`
+- `docs/sql/001_init.sql`
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+These outline the planned long-term model for hymn works, language variants, and offline data/search architecture.
+
+## Development Notes
+- If Metro cache issues occur:
+  ```bash
+  npx expo start -c
+  ```
+- To test first-launch language selection again, clear app storage or reinstall the app.
+
+## Roadmap
+- Replace seeded catalog entries with official localized hymn titles.
+- Add hymn detail screen with score/chord rendering.
+- Implement offline favorites/history storage flow.
+- Add share/support actions with full behavior.
+
+## License
+License is not yet specified.
