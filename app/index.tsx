@@ -1,6 +1,7 @@
-import { Link } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { Appearance, Pressable, SafeAreaView, StyleSheet, View } from 'react-native';
+import { DrawerActions, useNavigation } from '@react-navigation/native';
+import { Appearance, Pressable, StyleSheet, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
@@ -8,6 +9,7 @@ import { useColorScheme } from '@/hooks/use-color-scheme';
 import { useThemeColor } from '@/hooks/use-theme-color';
 
 export default function HomeScreen() {
+  const navigation = useNavigation();
   const colorScheme = useColorScheme();
   const tint = useThemeColor({}, 'tint');
   const icon = useThemeColor({}, 'icon');
@@ -16,6 +18,10 @@ export default function HomeScreen() {
   const toggleTheme = () => {
     const nextTheme = isDarkTheme ? 'light' : 'dark';
     Appearance.setColorScheme(nextTheme);
+  };
+
+  const openSidebar = () => {
+    navigation.dispatch(DrawerActions.toggleDrawer());
   };
 
   return (
@@ -35,14 +41,13 @@ export default function HomeScreen() {
               accessibilityLabel={isDarkTheme ? 'Switch to light theme' : 'Switch to dark theme'}>
               <Ionicons name={isDarkTheme ? 'sunny' : 'moon'} size={20} color={icon} />
             </Pressable>
-            <Link href="/modal" asChild>
-              <Pressable
-                style={[styles.iconButton, { backgroundColor: `${tint}22` }]}
-                accessibilityRole="button"
-                accessibilityLabel="Open menu">
-                <Ionicons name="menu" size={20} color={tint} />
-              </Pressable>
-            </Link>
+            <Pressable
+              onPress={openSidebar}
+              style={styles.iconButton}
+              accessibilityRole="button"
+              accessibilityLabel="Open sidebar menu">
+              <Ionicons name="menu" size={20} color={tint} />
+            </Pressable>
           </View>
         </View>
 
