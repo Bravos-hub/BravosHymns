@@ -1,17 +1,21 @@
 import { Ionicons } from '@expo/vector-icons';
 import { DrawerActions, useNavigation } from '@react-navigation/native';
-import { useState } from 'react';
-import { Appearance, Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { useEffect, useMemo, useState } from 'react';
+import { Appearance, FlatList, Pressable, StyleSheet, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { HYMN_CATALOG_BY_LANGUAGE, type HymnCatalogItem } from '@/constants/hymn-catalog';
+import type { UserDefaultLanguage } from '@/constants/languages';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import { useThemeColor } from '@/hooks/use-theme-color';
+import { getDefaultLanguage } from '@/lib/language-preference';
 
 export default function HomeScreen() {
   const navigation = useNavigation();
   const [searchQuery, setSearchQuery] = useState('');
+  const [defaultLanguage, setDefaultLanguage] = useState<UserDefaultLanguage>('Runyankore');
   const colorScheme = useColorScheme();
   const tint = useThemeColor({}, 'tint');
   const icon = useThemeColor({}, 'icon');
@@ -28,6 +32,46 @@ export default function HomeScreen() {
   const openSidebar = () => {
     navigation.dispatch(DrawerActions.toggleDrawer());
   };
+
+  useEffect(() => {
+    let isMounted = true;
+
+    const loadDefaultLanguage = async () => {
+      const language = await getDefaultLanguage();
+      if (language && isMounted) {
+        setDefaultLanguage(language);
+      }
+    };
+
+    loadDefaultLanguage();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  const catalog = HYMN_CATALOG_BY_LANGUAGE[defaultLanguage] ?? HYMN_CATALOG_BY_LANGUAGE.English;
+
+  const filteredCatalog = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+    if (!query) {
+      return catalog;
+    }
+
+    return catalog.filter((hymn) => {
+      const byTitle = hymn.title.toLowerCase().includes(query);
+      const byNumber = String(hymn.number).includes(query);
+      return byTitle || byNumber;
+    });
+  }, [catalog, searchQuery]);
+
+  const renderHymnItem = ({ item }: { item: HymnCatalogItem }) => (
+    <View style={styles.hymnRow}>
+      <ThemedText style={styles.hymnTitle}>
+        {item.number}. {item.title}
+      </ThemedText>
+    </View>
+  );
 
   return (
     <ThemedView style={styles.screen}>
@@ -73,12 +117,19 @@ export default function HomeScreen() {
             </View>
           </View>
 
-          <View style={styles.content}>
-            <ThemedText type="title">Home</ThemedText>
-            <ThemedText style={styles.subtitle}>
-              Offline hymnbook app with language-aware hymn mapping and notation rendering.
-            </ThemedText>
-          </View>
+          <FlatList
+            data={filteredCatalog}
+            keyExtractor={(item) => item.id}
+            renderItem={renderHymnItem}
+            contentContainerStyle={styles.listContent}
+            keyboardShouldPersistTaps="handled"
+            ItemSeparatorComponent={() => (
+              <View style={[styles.separator, { backgroundColor: `${icon}25` }]} />
+            )}
+            ListEmptyComponent={
+              <ThemedText style={styles.emptyText}>No hymns found for this search.</ThemedText>
+            }
+          />
         </View>
       </SafeAreaView>
     </ThemedView>
@@ -121,6 +172,24 @@ const styles = StyleSheet.create({
     fontSize: 16,
     paddingVertical: 0,
   },
+  listContent: {
+    paddingHorizontal: 16,
+    paddingBottom: 24,
+  },
+  hymnRow: {
+    paddingVertical: 14,
+  },
+  hymnTitle: {
+    fontSize: 18,
+    lineHeight: 26,
+  },
+  separator: {
+    height: StyleSheet.hairlineWidth,
+  },
+  emptyText: {
+    textAlign: 'center',
+    paddingVertical: 24,
+  },
   appBarTitleWrap: {
     position: 'absolute',
     left: 0,
@@ -141,15 +210,5 @@ const styles = StyleSheet.create({
     borderRadius: 18,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  content: {
-    flex: 1,
-    padding: 24,
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 10,
-  },
-  subtitle: {
-    textAlign: 'center',
   },
 });

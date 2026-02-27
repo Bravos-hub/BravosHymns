@@ -1,14 +1,14 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { APP_LANGUAGES, type AppLanguage } from '@/constants/languages';
+import { USER_DEFAULT_LANGUAGES, type UserDefaultLanguage } from '@/constants/languages';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { useThemeColor } from '@/hooks/use-theme-color';
 
 type LanguageOnboardingScreenProps = {
   isSubmitting: boolean;
-  onSelectLanguage: (language: AppLanguage) => void;
+  onSelectLanguage: (language: UserDefaultLanguage) => void;
 };
 
 export function LanguageOnboardingScreen({
@@ -31,7 +31,7 @@ export function LanguageOnboardingScreen({
           </ThemedText>
 
           <View style={styles.list}>
-            {APP_LANGUAGES.map((language) => (
+            {USER_DEFAULT_LANGUAGES.map((language) => (
               <Pressable
                 key={language}
                 disabled={isSubmitting}

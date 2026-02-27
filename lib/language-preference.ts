@@ -1,22 +1,22 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-import { APP_LANGUAGES, type AppLanguage } from '@/constants/languages';
+import { USER_DEFAULT_LANGUAGES, type UserDefaultLanguage } from '@/constants/languages';
 
 const DEFAULT_LANGUAGE_KEY = 'app.default_language';
 
-export async function getDefaultLanguage(): Promise<AppLanguage | null> {
+export async function getDefaultLanguage(): Promise<UserDefaultLanguage | null> {
   const value = await AsyncStorage.getItem(DEFAULT_LANGUAGE_KEY);
   if (!value) {
     return null;
   }
 
-  if (APP_LANGUAGES.includes(value as AppLanguage)) {
-    return value as AppLanguage;
+  if (USER_DEFAULT_LANGUAGES.includes(value as UserDefaultLanguage)) {
+    return value as UserDefaultLanguage;
   }
 
   return null;
 }
 
-export async function setDefaultLanguage(language: AppLanguage): Promise<void> {
+export async function setDefaultLanguage(language: UserDefaultLanguage): Promise<void> {
   await AsyncStorage.setItem(DEFAULT_LANGUAGE_KEY, language);
 }

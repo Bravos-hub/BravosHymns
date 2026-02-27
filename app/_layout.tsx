@@ -10,7 +10,7 @@ import { AppDrawerContent } from '@/components/app-drawer-content';
 import { LanguageOnboardingScreen } from '@/components/language-onboarding-screen';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import type { AppLanguage } from '@/constants/languages';
+import type { UserDefaultLanguage } from '@/constants/languages';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import { useThemeColor } from '@/hooks/use-theme-color';
 import { getDefaultLanguage, setDefaultLanguage } from '@/lib/language-preference';
@@ -20,7 +20,7 @@ export default function RootLayout() {
   const background = useThemeColor({}, 'background');
   const surface = useThemeColor({}, 'surface');
   const text = useThemeColor({}, 'text');
-  const [selectedLanguage, setSelectedLanguage] = useState<AppLanguage | null>(null);
+  const [selectedLanguage, setSelectedLanguage] = useState<UserDefaultLanguage | null>(null);
   const [isLanguageReady, setIsLanguageReady] = useState(false);
   const [isSubmittingLanguage, setIsSubmittingLanguage] = useState(false);
 
@@ -47,7 +47,7 @@ export default function RootLayout() {
     };
   }, []);
 
-  const handleLanguageSelection = async (language: AppLanguage) => {
+  const handleLanguageSelection = async (language: UserDefaultLanguage) => {
     if (isSubmittingLanguage) {
       return;
     }
