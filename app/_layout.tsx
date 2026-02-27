@@ -18,6 +18,7 @@ import { getDefaultLanguage, setDefaultLanguage } from '@/lib/language-preferenc
 export default function RootLayout() {
   const colorScheme = useColorScheme();
   const background = useThemeColor({}, 'background');
+  const surface = useThemeColor({}, 'surface');
   const text = useThemeColor({}, 'text');
   const [selectedLanguage, setSelectedLanguage] = useState<AppLanguage | null>(null);
   const [isLanguageReady, setIsLanguageReady] = useState(false);
@@ -91,7 +92,7 @@ export default function RootLayout() {
               marginLeft: -10,
             },
             headerStyle: {
-              backgroundColor: background,
+              backgroundColor: surface,
             },
             headerTintColor: text,
             headerTitleStyle: {

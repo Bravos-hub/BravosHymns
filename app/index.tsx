@@ -16,6 +16,8 @@ export default function HomeScreen() {
   const tint = useThemeColor({}, 'tint');
   const icon = useThemeColor({}, 'icon');
   const text = useThemeColor({}, 'text');
+  const background = useThemeColor({}, 'background');
+  const surface = useThemeColor({}, 'surface');
   const isDarkTheme = colorScheme === 'dark';
 
   const toggleTheme = () => {
@@ -29,8 +31,8 @@ export default function HomeScreen() {
 
   return (
     <ThemedView style={styles.screen}>
-      <SafeAreaView style={styles.safeArea}>
-        <View style={[styles.appBar, { borderBottomColor: `${icon}33` }]}>
+      <SafeAreaView style={[styles.safeArea, { backgroundColor: surface }]}>
+        <View style={[styles.appBar, { borderBottomColor: `${icon}33`, backgroundColor: surface }]}>
           <View pointerEvents="none" style={styles.appBarTitleWrap}>
             <ThemedText type="subtitle" style={styles.appBarTitle}>
               Bravos Hymns
@@ -54,27 +56,29 @@ export default function HomeScreen() {
           </View>
         </View>
 
-        <View style={styles.searchWrapper}>
-          <View style={[styles.searchBar, { borderColor: `${icon}33`, backgroundColor: `${icon}10` }]}>
-            <Ionicons name="search" size={18} color={icon} />
-            <TextInput
-              value={searchQuery}
-              onChangeText={setSearchQuery}
-              placeholder="Search hymns"
-              placeholderTextColor={`${icon}aa`}
-              style={[styles.searchInput, { color: text }]}
-              autoCorrect={false}
-              autoCapitalize="none"
-              returnKeyType="search"
-            />
+        <View style={[styles.body, { backgroundColor: background }]}>
+          <View style={styles.searchWrapper}>
+            <View style={[styles.searchBar, { borderColor: `${icon}33`, backgroundColor: `${icon}10` }]}>
+              <Ionicons name="search" size={18} color={icon} />
+              <TextInput
+                value={searchQuery}
+                onChangeText={setSearchQuery}
+                placeholder="Search hymns"
+                placeholderTextColor={`${icon}aa`}
+                style={[styles.searchInput, { color: text }]}
+                autoCorrect={false}
+                autoCapitalize="none"
+                returnKeyType="search"
+              />
+            </View>
           </View>
-        </View>
 
-        <View style={styles.content}>
-          <ThemedText type="title">Home</ThemedText>
-          <ThemedText style={styles.subtitle}>
-            Offline hymnbook app with language-aware hymn mapping and notation rendering.
-          </ThemedText>
+          <View style={styles.content}>
+            <ThemedText type="title">Home</ThemedText>
+            <ThemedText style={styles.subtitle}>
+              Offline hymnbook app with language-aware hymn mapping and notation rendering.
+            </ThemedText>
+          </View>
         </View>
       </SafeAreaView>
     </ThemedView>
@@ -86,6 +90,9 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   safeArea: {
+    flex: 1,
+  },
+  body: {
     flex: 1,
   },
   appBar: {

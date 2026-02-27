@@ -10,12 +10,17 @@ const brand = {
   secondary: '#905A01',
   tintA: '#05871B',
   tintB: '#D99201',
+  backgroundLight: '#F4EFE3',
+  backgroundDark: '#09180E',
+  surfaceLight: '#EFE5CF',
+  surfaceDark: '#0F2416',
 } as const;
 
 export const Colors = {
   light: {
     text: brand.primary,
-    background: '#fff',
+    background: brand.backgroundLight,
+    surface: brand.surfaceLight,
     tint: brand.tintB,
     icon: brand.secondary,
     tabIconDefault: brand.secondary,
@@ -26,8 +31,9 @@ export const Colors = {
     tintB: brand.tintB,
   },
   dark: {
-    text: '#E6F0E8',
-    background: '#0E160F',
+    text: '#E8F4EA',
+    background: brand.backgroundDark,
+    surface: brand.surfaceDark,
     tint: brand.tintB,
     icon: brand.tintA,
     tabIconDefault: brand.tintA,
