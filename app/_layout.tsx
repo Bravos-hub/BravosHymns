@@ -3,6 +3,7 @@ import { Drawer } from 'expo-router/drawer';
 import { StatusBar } from 'expo-status-bar';
 import 'react-native-reanimated';
 import { Ionicons } from '@expo/vector-icons';
+import { Pressable, StyleSheet } from 'react-native';
 
 import { AppDrawerContent } from '@/components/app-drawer-content';
 import { useColorScheme } from '@/hooks/use-color-scheme';
@@ -12,20 +13,20 @@ export default function RootLayout() {
   const colorScheme = useColorScheme();
   const background = useThemeColor({}, 'background');
   const text = useThemeColor({}, 'text');
-  const primary = useThemeColor({}, 'primary');
 
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
       <Drawer
         drawerContent={(props) => <AppDrawerContent {...props} />}
-        screenOptions={{
+        screenOptions={({ navigation, route }) => ({
           drawerType: 'slide',
           drawerStyle: {
             backgroundColor: background,
             width: 320,
           },
-          drawerActiveTintColor: primary,
+          drawerActiveTintColor: text,
           drawerInactiveTintColor: text,
+          drawerActiveBackgroundColor: 'transparent',
           drawerLabelStyle: {
             fontSize: 18,
             marginLeft: -10,
@@ -37,16 +38,29 @@ export default function RootLayout() {
           headerTitleStyle: {
             fontWeight: '700',
           },
+          headerLeft:
+            route.name === 'index'
+              ? undefined
+              : () => (
+                  <Pressable
+                    onPress={() => navigation.navigate('index')}
+                    style={styles.headerBackButton}
+                    accessibilityRole="button"
+                    accessibilityLabel="Back to home">
+                    <Ionicons name="arrow-back" size={22} color={text} />
+                  </Pressable>
+                ),
           sceneStyle: {
             backgroundColor: background,
           },
-        }}>
+        })}>
         <Drawer.Screen
           name="index"
           options={{
             headerShown: false,
             title: 'Bravos Hymns',
             drawerLabel: 'Home',
+            drawerItemStyle: { display: 'none' },
             drawerIcon: ({ color, size }) => <Ionicons name="home-outline" size={size} color={color} />,
           }}
         />
@@ -75,6 +89,30 @@ export default function RootLayout() {
           }}
         />
         <Drawer.Screen
+          name="faqs"
+          options={{
+            title: 'FAQs',
+            drawerLabel: 'FAQs',
+            drawerIcon: ({ color, size }) => <Ionicons name="help-circle-outline" size={size} color={color} />,
+          }}
+        />
+        <Drawer.Screen
+          name="share-app"
+          options={{
+            title: 'Share App',
+            drawerLabel: 'Share App',
+            drawerIcon: ({ color, size }) => <Ionicons name="share-social-outline" size={size} color={color} />,
+          }}
+        />
+        <Drawer.Screen
+          name="contact-support"
+          options={{
+            title: 'Contact Support',
+            drawerLabel: 'Contact Support',
+            drawerIcon: ({ color, size }) => <Ionicons name="headset-outline" size={size} color={color} />,
+          }}
+        />
+        <Drawer.Screen
           name="settings"
           options={{
             title: 'Settings',
@@ -87,3 +125,14 @@ export default function RootLayout() {
     </ThemeProvider>
   );
 }
+
+const styles = StyleSheet.create({
+  headerBackButton: {
+    marginLeft: 12,
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+});

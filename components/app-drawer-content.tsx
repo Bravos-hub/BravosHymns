@@ -28,13 +28,6 @@ export function AppDrawerContent(props: DrawerContentComponentProps) {
           paddingBottom: insets.bottom + 8,
         },
       ]}>
-      <View style={styles.topRow}>
-        <View style={[styles.searchBar, { borderColor: `${icon}44`, backgroundColor: `${icon}11` }]}>
-          <Ionicons name="search" size={18} color={icon} />
-          <ThemedText style={[styles.searchText, { color: icon }]}>Search</ThemedText>
-        </View>
-      </View>
-
       <View style={styles.listContainer}>
         <DrawerItemList {...props} />
       </View>
@@ -52,23 +45,6 @@ export function AppDrawerContent(props: DrawerContentComponentProps) {
 const styles = StyleSheet.create({
   container: {
     flexGrow: 1,
-  },
-  topRow: {
-    paddingHorizontal: 12,
-    paddingBottom: 10,
-  },
-  searchBar: {
-    height: 44,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderRadius: 22,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    paddingHorizontal: 14,
-  },
-  searchText: {
-    fontSize: 22,
-    lineHeight: 24,
   },
   listContainer: {
     flex: 1,
