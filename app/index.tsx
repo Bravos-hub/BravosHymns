@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { DrawerActions, useNavigation } from '@react-navigation/native';
-import { Appearance, Pressable, StyleSheet, View } from 'react-native';
+import { useState } from 'react';
+import { Appearance, Pressable, StyleSheet, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ThemedText } from '@/components/themed-text';
@@ -10,9 +11,11 @@ import { useThemeColor } from '@/hooks/use-theme-color';
 
 export default function HomeScreen() {
   const navigation = useNavigation();
+  const [searchQuery, setSearchQuery] = useState('');
   const colorScheme = useColorScheme();
   const tint = useThemeColor({}, 'tint');
   const icon = useThemeColor({}, 'icon');
+  const text = useThemeColor({}, 'text');
   const isDarkTheme = colorScheme === 'dark';
 
   const toggleTheme = () => {
@@ -51,6 +54,22 @@ export default function HomeScreen() {
           </View>
         </View>
 
+        <View style={styles.searchWrapper}>
+          <View style={[styles.searchBar, { borderColor: `${icon}33`, backgroundColor: `${icon}10` }]}>
+            <Ionicons name="search" size={18} color={icon} />
+            <TextInput
+              value={searchQuery}
+              onChangeText={setSearchQuery}
+              placeholder="Search hymns"
+              placeholderTextColor={`${icon}aa`}
+              style={[styles.searchInput, { color: text }]}
+              autoCorrect={false}
+              autoCapitalize="none"
+              returnKeyType="search"
+            />
+          </View>
+        </View>
+
         <View style={styles.content}>
           <ThemedText type="title">Home</ThemedText>
           <ThemedText style={styles.subtitle}>
@@ -76,6 +95,24 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'flex-end',
     borderBottomWidth: StyleSheet.hairlineWidth,
+  },
+  searchWrapper: {
+    paddingHorizontal: 16,
+    paddingTop: 12,
+  },
+  searchBar: {
+    height: 46,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderRadius: 23,
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 14,
+    gap: 8,
+  },
+  searchInput: {
+    flex: 1,
+    fontSize: 16,
+    paddingVertical: 0,
   },
   appBarTitleWrap: {
     position: 'absolute',
