@@ -1,36 +1,106 @@
 import { Link } from 'expo-router';
-import { StyleSheet } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { Appearance, Pressable, SafeAreaView, StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
+import { useColorScheme } from '@/hooks/use-color-scheme';
+import { useThemeColor } from '@/hooks/use-theme-color';
 
 export default function HomeScreen() {
-  return (
-    <ThemedView style={styles.container}>
-      <ThemedText type="title">Bravos Hymns</ThemedText>
-      <ThemedText style={styles.subtitle}>
-        Offline hymnbook app foundation. Tabs have been removed from routing.
-      </ThemedText>
+  const colorScheme = useColorScheme();
+  const tint = useThemeColor({}, 'tint');
+  const icon = useThemeColor({}, 'icon');
+  const isDarkTheme = colorScheme === 'dark';
 
-      <Link href="/modal" style={styles.link}>
-        <ThemedText type="link">Open modal</ThemedText>
-      </Link>
+  const toggleTheme = () => {
+    const nextTheme = isDarkTheme ? 'light' : 'dark';
+    Appearance.setColorScheme(nextTheme);
+  };
+
+  return (
+    <ThemedView style={styles.screen}>
+      <SafeAreaView style={styles.safeArea}>
+        <View style={[styles.appBar, { borderBottomColor: `${icon}33` }]}>
+          <View pointerEvents="none" style={styles.appBarTitleWrap}>
+            <ThemedText type="subtitle" style={styles.appBarTitle}>
+              Bravos Hymns
+            </ThemedText>
+          </View>
+          <View style={styles.actions}>
+            <Pressable
+              onPress={toggleTheme}
+              style={styles.iconButton}
+              accessibilityRole="button"
+              accessibilityLabel={isDarkTheme ? 'Switch to light theme' : 'Switch to dark theme'}>
+              <Ionicons name={isDarkTheme ? 'sunny' : 'moon'} size={20} color={icon} />
+            </Pressable>
+            <Link href="/modal" asChild>
+              <Pressable
+                style={[styles.iconButton, { backgroundColor: `${tint}22` }]}
+                accessibilityRole="button"
+                accessibilityLabel="Open menu">
+                <Ionicons name="menu" size={20} color={tint} />
+              </Pressable>
+            </Link>
+          </View>
+        </View>
+
+        <View style={styles.content}>
+          <ThemedText type="title">Home</ThemedText>
+          <ThemedText style={styles.subtitle}>
+            Offline hymnbook app with language-aware hymn mapping and notation rendering.
+          </ThemedText>
+        </View>
+      </SafeAreaView>
     </ThemedView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  screen: {
     flex: 1,
+  },
+  safeArea: {
+    flex: 1,
+  },
+  appBar: {
+    height: 56,
+    paddingHorizontal: 16,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'flex-end',
+    borderBottomWidth: StyleSheet.hairlineWidth,
+  },
+  appBarTitleWrap: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    alignItems: 'center',
+  },
+  appBarTitle: {
+    fontSize: 22,
+  },
+  actions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+  },
+  iconButton: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  content: {
+    flex: 1,
     padding: 24,
+    alignItems: 'center',
+    justifyContent: 'center',
     gap: 10,
   },
   subtitle: {
     textAlign: 'center',
-  },
-  link: {
-    marginTop: 8,
   },
 });
